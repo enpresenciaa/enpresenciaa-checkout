@@ -1,17 +1,13 @@
 import './CommunityAndPlans.css'
+import { subscriptionPlans } from '../config/plans'
 
 const assets = 'https://pagina-enprecencia.s3.us-east-1.amazonaws.com'
 const spaces = [
-  { id: 'diario', title: 'Tu diario personal', description: 'Escribe, reflexiona y observa tu evolución.', image: 'diario-personal.png', action: 'Explorar mi diario' },
+  { id: 'diario', title: 'Bitácora de seguimiento', description: 'Escribe, reflexiona y observa tu evolución; repite lo que más te nutra', image: 'diario-personal.png', action: 'Explorar mi diario' },
   { id: 'comunidad', title: 'Comunidad consciente', description: 'Comparte, inspira y forma parte de una comunidad que también elige estar presente.', image: 'comunidad-consciente.png', action: 'Unirme a la comunidad' },
 ] as const
-const plans = [
-  { name: 'Diario', usd: '1.00', mxn: '16.91', period: 'por día', description: 'Una pausa para volver a ti.', icon: 'sprout', featured: false },
-  { name: 'Quincenal', usd: '5.00', mxn: '84.55', period: 'por quincena', description: 'Da continuidad a tu práctica.', icon: 'branch', featured: false },
-  { name: 'Mensual', usd: '9.00', mxn: '152.19', period: 'por mes', description: 'Haz espacio para tu bienestar.', icon: 'lotus', featured: false },
-  { name: 'Anual', usd: '69.99', mxn: '1,183.53', period: 'por año', description: 'Un año para seguir tu camino.', icon: 'branch', featured: true },
-] as const
-const benefits = ['Ejercicios guiados', 'Reflexiones para tu día', 'Tu diario personal']
+
+type Plan = (typeof subscriptionPlans)[number]
 
 function BotanicalIcon({ kind }: { kind: 'sprout' | 'branch' | 'lotus' }) {
   return (
@@ -23,10 +19,33 @@ function BotanicalIcon({ kind }: { kind: 'sprout' | 'branch' | 'lotus' }) {
   )
 }
 
+function PlanCard({ plan }: { plan: Plan }) {
+  return (
+    <article className={`plan-card${plan.featured ? ' plan-card-featured' : ''}${plan.id === 'freemium' ? ' plan-card-free' : ''}`} aria-labelledby={`plan-${plan.id}-title`}>
+      {plan.featured && <p className="plan-badge">Tu camino a largo plazo</p>}
+      <div className="plan-summary">
+        <span className="plan-icon"><BotanicalIcon kind={plan.icon} /></span>
+        <h3 id={`plan-${plan.id}-title`}>{plan.name}</h3>
+        <p className="plan-description">{plan.description}</p>
+        <p className="plan-price">{plan.price}</p>
+        <p className="plan-period">{plan.period}</p>
+        {plan.detail && <p className="plan-detail">{plan.detail}</p>}
+      </div>
+      <ul className="plan-benefits">
+        {plan.benefits.map(benefit => <li key={benefit}><span className="plan-check" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="m5 10 3 3 7-7" /></svg></span><span>{benefit}</span></li>)}
+      </ul>
+      <div className="plan-footer">
+        {plan.savings && <p className="plan-savings">{plan.savings}</p>}
+        <button type="button" className="home-button plan-button" disabled aria-label={`${plan.action}, plan ${plan.name}, ${plan.price} ${plan.period}`}>{plan.action}<span aria-hidden="true">→</span></button>
+      </div>
+    </article>
+  )
+}
+
 export function CommunityAndPlans() {
   return (
     <div className="community-plans">
-      <section className="personal-spaces wellness-container" aria-label="Tu diario y tu comunidad">
+      <section className="personal-spaces wellness-container" aria-label="Tu bitácora y tu comunidad">
         <div className="personal-spaces-grid">
           {spaces.map(space => (
             <article className={`personal-space personal-space-${space.id}`} id={space.id} key={space.id} aria-labelledby={`${space.id}-title`}>
@@ -34,7 +53,7 @@ export function CommunityAndPlans() {
               <div className="personal-space-copy">
                 <h2 id={`${space.id}-title`}>{space.title}</h2>
                 <p>{space.description}</p>
-                <button type="button" className="home-button personal-space-button" disabled>{space.action}<span aria-hidden="true">→</span></button>
+                <a className="home-button personal-space-button" href="#planes">{space.action}<span aria-hidden="true">→</span></a>
               </div>
             </article>
           ))}
@@ -45,26 +64,14 @@ export function CommunityAndPlans() {
         <div className="plans-botanical plans-botanical-right"><BotanicalIcon kind="branch" /></div>
         <header className="wellness-heading plans-heading">
           <p className="wellness-eyebrow">Tu camino a tu ritmo</p>
-          <h2 id="plans-title">Un espacio para ti. Un plan a tu medida.</h2>
-          <p className="plans-subtitle">Elige cómo quieres acompañar tu bienestar.</p>
+          <h2 id="plans-title">¿Cuánto quieres acompañarte?</h2>
+          <p className="plans-subtitle">Elige el plan que se adapta a tu momento: más días, más guías, más beneficios y mejor precio.</p>
+          <p className="plans-included">Todos incluyen Camino Diario, Refugio y tu Bitácora de seguimiento con historial.</p>
+          <p className="plans-invitation">Empieza gratis y avanza cuando estés listo.</p>
         </header>
-        <div className="plans-grid">
-          {plans.map(plan => (
-            <article className={`plan-card${plan.featured ? ' plan-card-featured' : ''}`} key={plan.name} aria-labelledby={`plan-${plan.name}-title`}>
-              {plan.featured && <p className="plan-badge">Tu camino a largo plazo</p>}
-              <span className="plan-icon"><BotanicalIcon kind={plan.icon} /></span>
-              <h3 id={`plan-${plan.name}-title`}>{plan.name}</h3>
-              <p className="plan-description">{plan.description}</p>
-              <p className="plan-price">${plan.usd} <span>USD</span></p>
-              <p className="plan-period">{plan.period}</p>
-              <p className="plan-price-mxn">${plan.mxn} <span>MXN</span> {plan.period}</p>
-              <ul className="plan-benefits">
-                {benefits.map(benefit => <li key={benefit}><span className="plan-check" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="m5 10 3 3 7-7" /></svg></span>{benefit}</li>)}
-              </ul>
-              <button type="button" className="home-button plan-button" disabled aria-label={`Elegir plan ${plan.name}, ${plan.usd} USD o ${plan.mxn} MXN ${plan.period}`}>Elegir plan <span aria-hidden="true">→</span></button>
-            </article>
-          ))}
-        </div>
+        <p className="plans-free-notice">Tienes <strong>15 días gratis</strong> SIN introducir tus datos bancarios.</p>
+        <div className="plans-free-tier">{subscriptionPlans.filter(plan => plan.id === 'freemium').map(plan => <PlanCard key={plan.id} plan={plan} />)}</div>
+        <div className="plans-grid">{subscriptionPlans.filter(plan => plan.id !== 'freemium').map(plan => <PlanCard key={plan.id} plan={plan} />)}</div>
       </section>
     </div>
   )

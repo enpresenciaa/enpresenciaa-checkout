@@ -8,11 +8,10 @@ export function ClosingSection() {
       <div className="closing-content">
         <img className="closing-logo" src={application.logoUrl} alt="En Presenciaa" width="500" height="500" loading="lazy" />
         <p className="wellness-eyebrow">Tu camino empieza ahora</p>
-        <h2 id="closing-title">Crea una vida más presente</h2>
-        <p className="closing-description">Da el primer paso hacia una versión más consciente de ti.<br />En Presenciaa te acompaña, paso a paso.</p>
+        <h2 id="closing-title">Crea una vida más coherente y presente.</h2>
+        <p className="closing-description">Da el primer paso hacia una versión más consciente de ti.<br />En Presenciaa te acompañamos, día a día, en tu evolución.</p>
         <button className="home-button closing-button" type="button" disabled>Comenzar mi camino <span aria-hidden="true">→</span></button>
       </div>
     </section>
   )
 }
-

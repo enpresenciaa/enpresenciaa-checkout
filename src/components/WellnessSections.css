@@ -21,8 +21,8 @@
 .dimension-icon { display: grid; place-items: center; width: clamp(3.7rem, 6.8vw, 6rem); aspect-ratio: 1; margin: 0 auto 1rem; padding: .9rem; border: 1px solid #dfcfaa; border-radius: 50%; background: #fdfbf5; position: relative; color: #52633a; }
 .dimension-icon::before { content: ''; position: absolute; inset: 5px; border-radius: 50%; background: #ecebd9; z-index: 0; }
 .dimension-icon svg { width: 100%; height: 100%; position: relative; max-width: 42px; max-height: 42px; }
-.dimension-emotional .dimension-icon, .dimension-spiritual .dimension-icon { color: #9a7421; }
-.dimension-emotional .dimension-icon::before, .dimension-spiritual .dimension-icon::before { background: #f5e9ca; }
+.dimension-emotional .dimension-icon, .dimension-energetic .dimension-icon { color: #9a7421; }
+.dimension-emotional .dimension-icon::before, .dimension-energetic .dimension-icon::before { background: #f5e9ca; }
 .dimension-item h3 { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; font-size: clamp(1rem, 1.5vw, 1.3rem); margin: 0 0 .55rem; }
 .dimension-item p { font-family: Georgia, 'Times New Roman', serif; font-size: clamp(.9rem, 1.15vw, 1.05rem); line-height: 1.4; color: #62665e; max-width: 10rem; margin: 0 auto; }
 @media (max-width: 1000px) {
@@ -43,4 +43,8 @@
   .dimension-item h3 { font-size: 1.15rem; }
   .dimension-item p { font-size: 1rem; }
 }
+
+
+.exercises-section .wellness-heading { max-width: 62rem; }
+.exercises-section .wellness-intro { max-width: 52rem; }
 

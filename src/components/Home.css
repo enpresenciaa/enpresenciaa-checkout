@@ -76,3 +76,15 @@
 @media (max-width: 1100px) { .home-logo { gap: .3rem; } .home-logo img { width: 44px; height: 58px; } }
 @media (max-width: 380px) { .home-logo img { width: 34px; height: 48px; } .home-logo span { font-size: .65rem; letter-spacing: .08em; } }
 
+
+/* Keep the revised headline and its supporting text clear of the phone. */
+.hero h1 { font-size: clamp(2.7rem, 5vw, 5rem); max-width: 72rem; margin-inline: auto; }
+.hero-description { max-width: 41rem; }
+@media (max-width: 1100px) { .hero h1 { font-size: clamp(2.5rem, 5vw, 3.6rem); } }
+@media (max-width: 760px) {
+  .hero { min-height: 0; padding-bottom: 400px; }
+  .hero h1 { font-size: clamp(2rem, 7vw, 3.1rem); }
+  .hero-benefits li { white-space: nowrap; padding-inline: .6rem; gap: .4rem; }
+  .hero-benefits svg { flex-shrink: 0; }
+}
+@media (max-width: 380px) { .hero-benefits li { padding-inline: .4rem; font-size: .6rem; gap: .3rem; } }
